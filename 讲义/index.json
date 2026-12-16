@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-16",
+  "note": "fzmath.com 数学竞赛讲义清单：新增或替换讲义/ 目录内 PDF 后，请同步更新本文件（name 为实际文件名，size 为字节数）。",
+  "files": [
+    { "name": "handout-01-组合入门讲义.pdf", "size": 5926365 },
+    { "name": "handout-02-数论基础讲义.pdf", "size": 1922560 },
+    { "name": "handout-03-IMO预选题代数精讲讲义.pdf", "size": 3391645 }
+  ]
+}
