@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学竞赛讲义 · 于非洲</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDFDFD">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=202612161710">
+<!--
+  数学竞赛讲义列表页（参考 klnw.win resources.html 的处理方式）：
+  - 读取 讲义/index.json 获取文件清单，按前缀分组（handout / quiz / notes），按编号自然排序；
+  - 条目显示中文标题、文件大小与「下载」，链接指向 讲义/<文件名>，新窗口打开；
+  - 新增或替换讲义后，只需更新 讲义/index.json（说明见 讲义/README.md）。
+-->
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo-fz.svg" alt="于非洲">
+      <span>于非洲</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">主页</a>
+    </div>
+  </div>
+</nav>
+
+<main class="res-main">
+  <a class="res-back" href="index.html#handouts">← 返回主页</a>
+
+  <h1 class="res-title">数学竞赛讲义</h1>
+  <p class="res-sub">数学竞赛讲义与配套材料，按编号顺序排列。</p>
+
+  <div id="list" aria-live="polite">
+    <p class="res-msg">正在加载…</p>
+  </div>
+
+  <p class="res-tip">点击条目在新窗口打开或下载 PDF。</p>
+</main>
+
+<script>
+(function () {
+  var BASE = '讲义/';
+  var MANIFEST = BASE + 'index.json';
+  // PDF 存 Gitee 仓库 fzmath，页面与清单仍在 GitHub；Gitee raw 返回 octet-stream，点击即下载
+  var PDF_BASE = 'https://gitee.com/Seleniummm/fzmath/raw/master/';
+  var GROUPS = [
+    { key: 'handout', label: '讲义', re: /^(handout|jiangyi|lecture)/i },
+    { key: 'quiz', label: '小测', re: /^(quiz|test|ceyan)/i },
+    { key: 'notes', label: '笔记', re: /^(note|notes|draft|shougao|manuscript)/i }
+  ];
+
+  var listEl = document.getElementById('list');
+  var navEl = document.getElementById('nav');
+
+  if (navEl) {
+    var onScroll = function () { navEl.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmtSize(n) {
+    if (typeof n !== 'number' || !isFinite(n) || n <= 0) return '';
+    if (n < 1024 * 1024) return Math.round(n / 1024) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function naturalSort(a, b) {
+    return a.name.localeCompare(b.name, 'zh-CN', { numeric: true, sensitivity: 'base' });
+  }
+
+  function render(files) {
+    if (!files || !files.length) {
+      listEl.innerHTML = '<p class="res-empty">讲义正在整理，上传后会显示在这里。</p>';
+      return;
+    }
+
+    var buckets = {};
+    GROUPS.forEach(function (g) { buckets[g.key] = []; });
+    buckets.other = [];
+
+    files.forEach(function (f) {
+      var hit = GROUPS.filter(function (g) { return g.re.test(f.name); })[0];
+      (hit ? buckets[hit.key] : buckets.other).push(f);
+    });
+
+    var html = '';
+    GROUPS.concat([{ key: 'other', label: '其他' }]).forEach(function (g) {
+      var arr = buckets[g.key];
+      if (!arr || !arr.length) return;
+      arr.sort(naturalSort);
+
+      html += '<section class="res-group" id="' + g.key + '">';
+      html += '<h2 class="res-gh">' + g.label + '<span>' + arr.length + ' 份</span></h2>';
+      arr.forEach(function (f) {
+        // 取文件名第一部分作为标题：handout-01-组合入门讲义 → 01　组合入门讲义
+        var label = f.name.replace(/\.[^.]+$/, '');
+        var m = label.match(/^(handout|quiz|note|notes|draft|test)-(\d+)-(.+)$/i);
+        if (m) label = m[2] + '　' + m[3];
+        var href = PDF_BASE + encodeURIComponent(f.name);
+        html += '<a class="res-item" href="' + href + '" target="_blank" rel="noopener noreferrer">';
+        html += '<span class="res-name">' + esc(label) + '</span>';
+        html += '<span class="res-size">' + esc(fmtSize(f.size)) + '</span>';
+        html += '<span class="res-dl">下载</span>';
+        html += '</a>';
+      });
+      html += '</section>';
+    });
+
+    listEl.innerHTML = html;
+
+    // 从主页带 #handout 等锚点进入时，等列表渲染后跳到对应分组
+    if (location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }
+
+  function load() {
+    fetch(MANIFEST, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('manifest');
+        return r.json();
+      })
+      .then(function (data) {
+        var files = (data.files || [])
+          .filter(function (f) { return f && typeof f.name === 'string' && /\.pdf$/i.test(f.name); })
+          .map(function (f) { return { name: f.name, size: f.size }; });
+        render(files);
+      })
+      .catch(function () {
+        listEl.innerHTML = '<p class="res-msg">暂时无法读取讲义列表，请稍后重试，或 <a href="index.html#handouts">返回主页</a>。</p>';
+      });
+  }
+
+  load();
+})();
+</script>
+
+</body>
+</html>
