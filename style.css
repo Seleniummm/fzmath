@@ -6,21 +6,21 @@
 
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/noto-serif-sc-400.woff2?v=202612161630") format("woff2");
+  src: url("assets/fonts/noto-serif-sc-400.woff2?v=202612162105") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/noto-serif-sc-600.woff2?v=202612161630") format("woff2");
+  src: url("assets/fonts/noto-serif-sc-600.woff2?v=202612162105") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans SC Home";
-  src: url("assets/fonts/home/noto-sans-sc-home.woff2?v=202612161630") format("woff2");
+  src: url("assets/fonts/home/noto-sans-sc-home.woff2?v=202612162105") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -44,7 +44,7 @@
   --rule:       #E4E6E8;
   --rule-dark:  #C6CAD0;
 
-  --serif: "STZhongsong", "华文中宋", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --sans:  "Noto Sans SC Home", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --w: 1040px;
@@ -74,7 +74,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1, "liga" 1;
-  font-synthesis-weight: none;
+  font-synthesis: none;
 }
 
 ::selection { background: var(--ink); color: var(--paper); }
@@ -139,7 +139,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "FangSong", "仿宋", "STFangsong", "Songti SC", serif;
+  font-family: var(--serif);
   font-size: clamp(1.02rem, 2.2vw, 1.16rem);
   letter-spacing: 0.02em;
   border: 0;
