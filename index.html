@@ -13,12 +13,12 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/noto-serif-sc-600.woff2?v=202612162105" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612162105">
+<link rel="stylesheet" href="style.css?v=202612171340">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 <!--
   页面结构按 02-个人主页文字稿-于非洲.md 重排：简介 / 教学成果 / 培养体系 / 教研与荣誉 / 家长问答 / 数学竞赛讲义 / 联系方式。
   视觉沿用 klnw.win 首页：纸感底色、衬线标题、细分隔线、圆形按钮与克制留白。
-  图片位：仅首屏 PH-01 横幅照（assets/banner.jpg），规格与替换方法见 assets/README.md。
+  首屏横幅：暖纸书院风格；桌面 assets/banner.jpg（2880×1488），手机/平板 assets/banner-mobile.jpg（1600×1200）。
 -->
 </head>
 <body id="top">
@@ -42,16 +42,13 @@
 </nav>
 
 <!-- ==================== 首屏横幅（照片主视觉） ==================== -->
-<header class="hero" id="hero">
+<header class="hero has-photo" id="hero">
   <div class="hero-media" aria-hidden="true">
-    <!-- PH-01 首屏横幅：放入正式照片后，把 <img class="hero-photo" src="assets/banner.jpg" alt=""> 放入 .hero-media，
-         并给 <header class="hero"> 加上 has-photo 类；占位框随之隐藏。 -->
-    <div class="hero-shade"></div>
-    <div class="hero-photo-ph" id="heroPhotoPh">
-      <span class="ph-idx">PH-01 · 首屏横幅</span>
-      <strong>横幅照片位</strong>
-      <span>建议 <code>2880×1600</code>（9:5，宽 ≥ 2400px）；人物居右、左侧留白。<br>替换路径 <code>assets/banner.jpg</code>；手机端可另备 <code>assets/banner-mobile.jpg</code>（4:3）。</span>
-    </div>
+    <!-- 正式首屏横幅（暖纸书院风格）：桌面 assets/banner.jpg 2880×1488；手机/平板 assets/banner-mobile.jpg 1600×1200 -->
+    <picture>
+      <source media="(max-width: 960px)" srcset="assets/banner-mobile.jpg">
+      <img class="hero-photo" src="assets/banner.jpg" alt="">
+    </picture>
   </div>
 
   <div class="hero-inner">
